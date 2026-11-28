@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Molarity Calculator</title>
+<meta name="description" content="Molarity calculator: mass, volume and molarity of solutions, and stock dilution">
+<meta name="theme-color" content="#1C6B73">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Molarity">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon-192.png" alt="" class="logo">
+  <h1>Molarity Calculator</h1>
+  <button id="installBtn" hidden>Install app</button>
+</header>
+<main>
+<p class="intro">The four calculators are independent and can be used in any order. Inputs accept 250, 1e-3, 2x10^-3 or 0,5.</p>
+<div class="grid">
+
+<section class="card" id="c1">
+  <h2><span class="num">1</span>Mass from volume &amp; concentration</h2>
+  <label>Concentration <span><input data-k="m.conc" value="50"><select data-k="m.concU" data-units="conc" data-def="mM"></select></span></label>
+  <label>Formula weight <span><input data-k="m.fw" value="250"><em>g/mol</em></span></label>
+  <label>Volume <span><input data-k="m.vol" value="10"><select data-k="m.volU" data-units="vol" data-def="mL"></select></span></label>
+  <div class="out"></div>
+</section>
+
+<section class="card" id="c2">
+  <h2><span class="num">2</span>Volume from mass &amp; concentration</h2>
+  <label>Mass <span><input data-k="v.mass" value="125"><select data-k="v.massU" data-units="mass" data-def="mg"></select></span></label>
+  <label>Formula weight <span><input data-k="v.fw" value="250"><em>g/mol</em></span></label>
+  <label>Concentration <span><input data-k="v.conc" value="50"><select data-k="v.concU" data-units="conc" data-def="mM"></select></span></label>
+  <div class="out"></div>
+</section>
+
+<section class="card" id="c3">
+  <h2><span class="num">3</span>Molarity from mass &amp; volume</h2>
+  <label>Mass <span><input data-k="c.mass" value="125"><select data-k="c.massU" data-units="mass" data-def="mg"></select></span></label>
+  <label>Formula weight <span><input data-k="c.fw" value="250"><em>g/mol</em></span></label>
+  <label>Volume <span><input data-k="c.vol" value="10"><select data-k="c.volU" data-units="vol" data-def="mL"></select></span></label>
+  <div class="out"></div>
+</section>
+
+<section class="card" id="c4">
+  <h2><span class="num">4</span>Dilute a stock solution</h2>
+  <label>Stock concentration <span><input data-k="d.stock" value="1"><select data-k="d.stockU" data-units="conc" data-def="M"></select></span></label>
+  <label>Desired concentration <span><input data-k="d.want" value="50"><select data-k="d.wantU" data-units="conc" data-def="mM"></select></span></label>
+  <label>Desired volume <span><input data-k="d.vol" value="10"><select data-k="d.volU" data-units="vol" data-def="mL"></select></span></label>
+  <div class="out"></div>
+</section>
+
+</div>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
